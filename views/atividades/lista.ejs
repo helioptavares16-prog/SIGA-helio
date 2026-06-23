@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <%- include('../partials/head') %>
+  <title>Atividades - SIGA</title>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container mt-4">
+    <h1 class="mb-4">Atividades de Desenvolvimento Profissional</h1>
+    <div class="row">
+      <% if (atividades.length === 0) { %>
+        <div class="col-12"><div class="alert alert-info">Nenhuma atividade disponível.</div></div>
+      <% } %>
+      <% atividades.forEach(function(atividade) { %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header bg-primary text-white d-flex justify-content-between">
+            <span><%= atividade.tipo %></span>
+            <span class="badge bg-light text-primary"><%= atividade.vagas_disponiveis %> vagas</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title"><%= atividade.titulo %></h5>
+            <p class="card-text text-muted"><%= atividade.descricao || 'Sem descrição' %></p>
+            <ul class="list-unstyled small">
+              <li><i class="bi bi-calendar"></i> <%= new Date(atividade.data_inicio).toLocaleDateString('pt-PT') %></li>
+              <li><i class="bi bi-geo-alt"></i> <%= atividade.local || 'Local a definir' %></li>
+              <li><i class="bi bi-currency-euro"></i> <%= atividade.valor_inscricao %>€</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <% if (atividade.vagas_disponiveis > 0) { %>
+              <a href="/atividades/<%= atividade.id %>/inscrever" class="btn btn-success w-100"><i class="bi bi-check-circle"></i> Inscrever-se</a>
+            <% } else { %>
+              <button class="btn btn-secondary w-100" disabled><i class="bi bi-x-circle"></i> Esgotado</button>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>

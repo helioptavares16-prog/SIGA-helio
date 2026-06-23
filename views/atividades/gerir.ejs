@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <%- include('../partials/head') %>
+  <title>Gerir Atividades - SIGA</title>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>Gerir Atividades</h1>
+      <a href="/atividades/criar" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Nova Atividade</a>
+    </div>
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr><th>Título</th><th>Tipo</th><th>Data</th><th>Vagas</th><th>Valor</th><th>Estado</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        <% atividades.forEach(function(atividade) { %>
+        <tr>
+          <td><%= atividade.titulo %></td>
+          <td><span class="badge bg-info"><%= atividade.tipo %></span></td>
+          <td><%= new Date(atividade.data_inicio).toLocaleDateString('pt-PT') %></td>
+          <td><%= atividade.vagas_disponiveis %>/<%= atividade.vagas %></td>
+          <td><%= atividade.valor_inscricao %>€</td>
+          <td><span class="badge bg-<%= atividade.estado === 'Ativa' ? 'success' : atividade.estado === 'Rascunho' ? 'warning' : 'danger' %>"><%= atividade.estado %></span></td>
+          <td>
+            <% if (atividade.estado === 'Rascunho') { %>
+              <form action="/atividades/<%= atividade.id %>/ativar" method="POST" class="d-inline"><button class="btn btn-sm btn-success"><i class="bi bi-play"></i> Ativar</button></form>
+            <% } %>
+            <% if (atividade.estado !== 'Cancelada') { %>
+              <form action="/atividades/<%= atividade.id %>/cancelar" method="POST" class="d-inline"><button class="btn btn-sm btn-danger"><i class="bi bi-x"></i> Cancelar</button></form>
+            <% } %>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>

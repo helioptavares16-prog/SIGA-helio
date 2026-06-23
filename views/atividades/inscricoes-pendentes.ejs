@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <%- include('../partials/head') %>
+  <title>Inscrições Pendentes - SIGA</title>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container mt-4">
+    <h1 class="mb-4">Inscrições Pendentes</h1>
+    <% if (inscricoes.length === 0) { %>
+      <div class="alert alert-success">Nenhuma inscrição pendente!</div>
+    <% } else { %>
+      <table class="table table-striped">
+        <thead class="table-dark">
+          <tr><th>Data</th><th>Atividade</th><th>Tipo</th><th>Associado ID</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+          <% inscricoes.forEach(function(inscricao) { %>
+          <tr>
+            <td><%= new Date(inscricao.data_inscricao).toLocaleDateString('pt-PT') %></td>
+            <td><%= inscricao.Atividade.titulo %></td>
+            <td><%= inscricao.Atividade.tipo %></td>
+            <td><%= inscricao.associado_id %></td>
+            <td>
+              <form action="/atividades/inscricoes/<%= inscricao.id %>/aprovar" method="POST" class="d-inline">
+                <button class="btn btn-sm btn-success"><i class="bi bi-check"></i> Aprovar</button>
+              </form>
+              <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#rejeitar<%= inscricao.id %>"><i class="bi bi-x"></i> Rejeitar</button>
+              <div class="modal fade" id="rejeitar<%= inscricao.id %>" tabindex="-1">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <form action="/atividades/inscricoes/<%= inscricao.id %>/rejeitar" method="POST">
+                      <div class="modal-header"><h5 class="modal-title">Rejeitar Inscrição</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                      <div class="modal-body">
+                        <label>Motivo da rejeição:</label>
+                        <textarea name="motivo" class="form-control" required></textarea>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger">Rejeitar</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>

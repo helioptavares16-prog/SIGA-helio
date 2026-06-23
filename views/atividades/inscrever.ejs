@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <%- include('../partials/head') %>
+  <title>Inscrever-se - SIGA</title>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header bg-success text-white"><h4 class="mb-0">Confirmar Inscrição</h4></div>
+          <div class="card-body">
+            <h5><%= atividade.titulo %></h5>
+            <p class="text-muted"><%= atividade.tipo %></p>
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item"><i class="bi bi-calendar"></i> <%= new Date(atividade.data_inicio).toLocaleDateString('pt-PT') %></li>
+              <li class="list-group-item"><i class="bi bi-geo-alt"></i> <%= atividade.local || 'A definir' %></li>
+              <li class="list-group-item"><i class="bi bi-currency-euro"></i> <%= atividade.valor_inscricao %>€</li>
+              <li class="list-group-item"><i class="bi bi-people"></i> <%= atividade.vagas_disponiveis %> vagas disponíveis</li>
+            </ul>
+            <form action="/atividades/inscrever" method="POST">
+              <input type="hidden" name="atividade_id" value="<%= atividade.id %>">
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg"><i class="bi bi-check-circle"></i> Confirmar Inscrição</button>
+                <a href="/atividades" class="btn btn-outline-secondary">Voltar</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>
